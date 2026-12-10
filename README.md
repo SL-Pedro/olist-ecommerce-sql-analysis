@@ -9,12 +9,14 @@ SQL analysis of the [Olist Brazilian e-commerce dataset](https://www.kaggle.com/
 - CTEs and subqueries
 - Window functions: `LAG()`, `RANK() OVER (PARTITION BY ...)`, running totals with `SUM() OVER (ORDER BY ...)`
 - Pearson correlation computed manually, since MySQL has no native `CORR()`
+- Power BI dashboard (5 pages) built on the same dataset
 
 ## Repository Structure
 
 ```
-├── olist_analysis.sql   # All queries, one section per question
-├── images/              # Screenshots of each query result
+├── olist_analysis.sql      # All queries, one section per question
+├── olist_dashboard1.pbix   # Power BI dashboard (open with Power BI Desktop)
+├── images/                 # Screenshots of query results and the dashboard
 └── README.md
 ```
 
@@ -102,3 +104,25 @@ Uses a running total with `SUM() OVER (ORDER BY month)`.
 
 ### Q13. Products priced above their category average
 ![Q13](images/q13_products_above_category_avg.png)
+
+
+## Power BI Dashboard
+
+Interactive five-page dashboard built on the same Olist dataset, with Year and State filters on every page. To explore it, download [`olist_dashboard1.pbix`](olist_dashboard1.pbix) and open it with Power BI Desktop.
+
+Note: dashboard figures can differ from the SQL results because of different definitions. Dashboard revenue (R$ 13.59M) is the sum of item prices, as in the SQL revenue queries, while the SQL average order value (160.99, Q2a) is based on total payment value per order, which also includes freight. Likewise, the 73.92% credit card share (Q6) counts payments, while the dashboard donut shows each method's share of payment value (78.34%).
+
+### Overview
+![Overview](images/1.Overview_olist.png)
+
+### Customers & Geography
+![Customers and Geography](images/2.Customers_and_Geography_olist.png)
+
+### Delivery
+![Delivery](images/3.Delivery_olist.png)
+
+### Sellers
+![Sellers](images/4.Sellers_olist.png)
+
+### Payments & Reviews
+![Payments and Reviews](images/5.Payments_and_Reviews_olist.png)
