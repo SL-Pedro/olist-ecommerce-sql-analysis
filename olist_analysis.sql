@@ -96,7 +96,8 @@ SELECT
     ROUND(AVG(DATEDIFF(o.order_delivered_customer_date, o.order_purchase_timestamp)), 1) AS avg_delivery_days
 FROM orders o
 JOIN order_reviews r ON o.order_id = r.order_id
-WHERE o.order_delivered_customer_date IS NOT NULL
+WHERE o.order_status = 'delivered'
+  AND o.order_delivered_customer_date IS NOT NULL
 GROUP BY r.review_score
 ORDER BY r.review_score;
 
@@ -114,9 +115,9 @@ FROM (
         r.review_score AS y
     FROM orders o
     JOIN order_reviews r ON o.order_id = r.order_id
-    WHERE o.order_delivered_customer_date IS NOT NULL
+    WHERE o.order_status = 'delivered'
+      AND o.order_delivered_customer_date IS NOT NULL
 ) AS delivery_reviews;
-
 
 
 -- ==========================================
@@ -156,6 +157,8 @@ ORDER BY num_payments DESC;
 
 -- ==========================================
 -- Question 7a: Impact of delivery delay on review scores
+-- Note: restricted to delivered orders, otherwise undelivered orders
+-- (canceled, shipped, etc.) with low reviews are counted as "on time"
 -- ==========================================
 SELECT
     CASE 
@@ -166,7 +169,8 @@ SELECT
     ROUND(AVG(r.review_score), 2) AS avg_review_score
 FROM orders o
 JOIN order_reviews r ON o.order_id = r.order_id
-WHERE o.order_delivered_customer_date IS NOT NULL
+WHERE o.order_status = 'delivered'
+  AND o.order_delivered_customer_date IS NOT NULL
 GROUP BY delivery_status;
 
 
@@ -286,9 +290,11 @@ SELECT
 FROM orders o
 JOIN customers c ON o.customer_id = c.customer_id
 JOIN order_items oi ON o.order_id = oi.order_id
-WHERE o.order_delivered_customer_date IS NOT NULL
+WHERE o.order_status = 'delivered'
+  AND o.order_delivered_customer_date IS NOT NULL
 GROUP BY c.customer_state
-ORDER BY total_revenue DESC;
+ORDER BY total_revenue DESC
+LIMIT 10;
 
 
 -- ==========================================
